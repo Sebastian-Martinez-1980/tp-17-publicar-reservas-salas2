@@ -1,0 +1,27 @@
+<section class="estado">
+    <h1>Confirmar eliminación</h1>
+
+    <p>Vas a eliminar esta reserva de forma permanente:</p>
+
+    <h2><%= reserva.estudiante %></h2>
+    <p>Email: <%= reserva.email %></p>
+    <p>Sala: <%= reserva.sala %></p>
+    <p>Fecha: <%= reserva.fecha %></p>
+    <p>Turno: <%= reserva.turno %></p>
+    <p>Personas: <%= reserva.personas %></p>
+    <p>Estado: <%= reserva.estado %></p>
+    <p>ID: <%= reserva.id %></p>
+    <p>Esta acción no se puede deshacer desde la aplicación.</p>
+
+    <% if (error) { %>
+        <p role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/reservas/<%= reserva.id %>/eliminar" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="confirmar" value="si">
+        <button type="submit">Confirmar eliminación</button>
+    </form>
+
+    <a href="/reservas/<%= reserva.id %>">Cancelar y conservar</a>
+</section>

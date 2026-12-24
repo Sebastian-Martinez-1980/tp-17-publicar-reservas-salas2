@@ -1,0 +1,21 @@
+<header class="encabezado">
+    <a class="marca" href="/">
+        <img src="/img/svg1.svg" alt="" width="44" height="44">
+        <span>Reserva de Salas</span>
+    </a>
+    <nav aria-label="Navegación principal">
+        <a href="/reservas">Reservas</a>
+        <a href="/clima">Clima</a>
+        <a href="/reservas/nueva">Nueva Reserva</a>
+        <% if (usuario) { %>
+            <span>Sesión: <%= usuario.email %></span>
+            <form action="/auth/salir" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit">Cerrar sesión</button>
+            </form>
+        <% } else { %>
+            <a href="/auth/registro">Crear cuenta</a>
+            <a href="/auth/login">Iniciar sesión</a>
+        <% } %>
+    </nav>
+</header>

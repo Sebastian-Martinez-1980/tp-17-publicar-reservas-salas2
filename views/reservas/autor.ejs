@@ -1,0 +1,8 @@
+<h1>Cuenta creadora</h1>
+<% if (autor) { %>
+ <p>Este registro está relacionado con tu cuenta: <%= autor.email %>.</p>
+ <p>Identificador de la cuenta: <%= autor.id %></p>
+<% } else { %>
+ <p>El registro o la cuenta relacionada ya no están disponibles.</p>
+<% } %>
+<p><a href="/reservas">Volver al listado</a></p>

@@ -1,0 +1,16 @@
+<h1><%= titulo %></h1>
+<% if (error) { %>
+  <p role="alert"><%= error %></p>
+<% } else { %>
+  <p><%= clima.localidad %></p>
+  <% if (clima.fuente === "ejemplo-local") { %>
+    <p><strong>Ejemplo local con datos ficticios.</strong></p>
+  <% } else { %>
+    <p>Fuente: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+  <% } %>
+  <ul>
+    <li>Hora del dato: <%= clima.momentoUtc.replace("T", " ") %> UTC</li>
+    <li>Temperatura: <%= clima.temperatura %> °C</li>
+    <li>Viento: <%= clima.vientoKmh %> km/h</li>
+  </ul>
+<% } %>

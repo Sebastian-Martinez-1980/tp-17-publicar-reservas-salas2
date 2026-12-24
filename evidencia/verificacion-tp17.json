@@ -1,0 +1,96 @@
+{
+  "titulo": "Evidencia de publicación — TP 17",
+  "generado": "2026-12-24T12:16:48.689Z",
+  "entrada": "app.js (raíz)",
+  "buildCommand": "npm test",
+  "despliegueVercel": {
+    "urlHttps": "[completar con el dominio HTTPS de Production]",
+    "fecha": "[completar con la fecha del despliegue]",
+    "commit": "[completar con el hash corto del commit desplegado]",
+    "verificado": false
+  },
+  "convencion": "Datos ficticios. No se exportan credenciales, cookies, tokens ni la URI de Atlas.",
+  "consulta": {
+    "web": {
+      "ruta": "/reservas",
+      "http": 200
+    },
+    "api": {
+      "ruta": "/api/reservas/consulta",
+      "http": 200,
+      "total": 5,
+      "pagina": 1
+    }
+  },
+  "clima": {
+    "rutas": [
+      "/clima",
+      "/api/clima"
+    ],
+    "webHttp": 200,
+    "apiHttp": 200,
+    "valores": {
+      "temperatura": 2.4,
+      "vientoKmh": 11.9,
+      "momentoUtc": "2022-01-01T15:00",
+      "localidad": "San Fernando del Valle de Catamarca",
+      "fuente": "ejemplo-local"
+    },
+    "coincideWebYApi": true
+  },
+  "recursos": {
+    "cssHttp": 200,
+    "estadoHttp": 200
+  },
+  "recorrido": {
+    "reserva": {
+      "id": "6b2d0d2c7a6e1770bfee4b44",
+      "estudiante": "Ana Alba",
+      "email": "ana.alba@example.com",
+      "sala": "Sala Norte",
+      "fecha": "2026-12-28",
+      "turno": "Mañana",
+      "personas": 2
+    },
+    "altaWeb": {
+      "registroHttp": 409,
+      "loginWebHttp": 303,
+      "altaHttp": 302,
+      "redirect": "/reservas",
+      "id": "6b2d0d2c7a6e1770bfee4b44",
+      "estadoWeb": "Pendiente",
+      "estadoBd": "Pendiente"
+    },
+    "sesionPostman": {
+      "csrfInicialHttp": 200,
+      "cookie": "reservas.sid",
+      "loginHttp": 200,
+      "tokenRenovado": true
+    },
+    "escritura": {
+      "patchHttp": 200,
+      "respuestaApi": {
+        "id": "6b2d0d2c7a6e1770bfee4b44",
+        "propietario": "6b2d099debe8e832b7abe862",
+        "estudiante": "Ana Alba",
+        "email": "ana.alba@example.com",
+        "sala": "Sala Norte",
+        "fecha": "2026-12-28",
+        "turno": "Mañana",
+        "personas": 2,
+        "estado": "Confirmada"
+      },
+      "estadoWebAlRecargar": "Confirmada"
+    },
+    "permisos": {
+      "otraCuenta": "bruno.baza@example.com",
+      "patchHttp": 403,
+      "error": "Solo la cuenta creadora puede realizar esta acción.",
+      "estadoPosteriorApi": "Confirmada",
+      "estadoPosteriorBd": "Confirmada",
+      "propietarioConservado": true,
+      "sinCambios": true
+    },
+    "estadoFinal": "Confirmada"
+  }
+}

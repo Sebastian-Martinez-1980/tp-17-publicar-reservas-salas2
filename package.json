@@ -1,0 +1,41 @@
+{
+  "name": "tp-14-salas-sesiones-mongodb",
+  "version": "1.0.0",
+  "description": "Aplicacion web para gestionar reservas de salas con Express, EJS, Mongoose y MongoDB.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "start:local": "node --env-file-if-exists=.env src/index.js",
+    "format": "prettier --write app.js vercel.json src views tests package.json README.md",
+    "format:check": "prettier --check app.js vercel.json src views tests package.json README.md",
+    "lint": "eslint app.js src",
+    "check": "npm run format:check && npm run lint",
+    "test": "node --test",
+    "verificar:entrega": "node --env-file-if-exists=.env scripts/verificar-entrega.js",
+    "verificar:tp17": "node --env-file-if-exists=.env scripts/verificar-tp17.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "connect-mongo": "^6.0.0",
+    "ejs": "^7.0.2",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "1.18.2",
+    "helmet": "8.3.1",
+    "mongoose": "^9.12.1",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.9"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

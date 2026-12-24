@@ -1,0 +1,19 @@
+﻿<section class="formulario">
+  <h1>Cambiar estado</h1>
+  <p>Se modifica solo el estado. Los demás datos se conservan.</p>
+  <% if (error) { %>
+    <p role="alert"><%= error %></p>
+  <% } %>
+  <form action="/reservas/<%= id %>/estado" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" required>
+      <option value="">Elegí una opción</option>
+      <% estadosPermitidos.forEach((estado) => { %>
+        <option value="<%= estado %>" <%= valores.estado === estado ? "selected" : "" %>><%= estado %></option>
+      <% }); %>
+    </select>
+    <button type="submit">Guardar estado</button>
+    <a href="/reservas/<%= id %>">Cancelar</a>
+  </form>
+</section>

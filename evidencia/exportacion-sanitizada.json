@@ -1,0 +1,104 @@
+{
+  "generado": "2026-12-23T12:47:32.158Z",
+  "convencion": "Identificadores y emails sustituidos por alias; claves y hashes nunca se exportan.",
+  "cuentas": [
+    {
+      "alias": "cuenta-a",
+      "email": "e***@ejemplo.invalid",
+      "claveHash": "[redactado]",
+      "reservas": 2
+    },
+    {
+      "alias": "cuenta-b",
+      "email": "e***@ejemplo.invalid",
+      "claveHash": "[redactado]",
+      "reservas": 2
+    }
+  ],
+  "reservas": [
+    {
+      "alias": "R1",
+      "cuenta": "cuenta-a",
+      "estudiante": "[sanitizado]",
+      "email": "e***@ejemplo.invalid",
+      "sala": "Sala Norte",
+      "fecha": "2026-12-21",
+      "turno": "Mañana",
+      "personas": 2,
+      "estado": "Pendiente",
+      "propietario": "cuenta-a"
+    },
+    {
+      "alias": "R2",
+      "cuenta": "cuenta-a",
+      "estudiante": "[sanitizado]",
+      "email": "e***@ejemplo.invalid",
+      "sala": "Sala Sur",
+      "fecha": "2026-12-22",
+      "turno": "Tarde",
+      "personas": 4,
+      "estado": "Pendiente",
+      "propietario": "cuenta-a"
+    },
+    {
+      "alias": "R3",
+      "cuenta": "cuenta-b",
+      "estudiante": "[sanitizado]",
+      "email": "e***@ejemplo.invalid",
+      "sala": "Sala Multimedia",
+      "fecha": "2026-12-23",
+      "turno": "Noche",
+      "personas": 1,
+      "estado": "Pendiente",
+      "propietario": "cuenta-b"
+    },
+    {
+      "alias": "R4",
+      "cuenta": "cuenta-b",
+      "estudiante": "[sanitizado]",
+      "email": "e***@ejemplo.invalid",
+      "sala": "Sala Norte",
+      "fecha": "2026-12-24",
+      "turno": "Tarde",
+      "personas": 6,
+      "estado": "Pendiente",
+      "propietario": "cuenta-b"
+    }
+  ],
+  "operaciones": {
+    "edicionPropia": {
+      "respuestaHttp": 303,
+      "redirect": "/reservas/R2",
+      "estadoPersistido": "Confirmada",
+      "tipoDelEstado": "string",
+      "propietarioConservado": true
+    },
+    "reversibilidad": {
+      "descripcion": "La edición verificada se revirtió al estado original.",
+      "http": 303,
+      "estadoFinal": "Pendiente"
+    },
+    "descartableApi": {
+      "descripcion": "Alta y baja de una reserva temporal.",
+      "crearHttp": 201,
+      "eliminarHttp": 204
+    }
+  },
+  "rechazos": {
+    "csrf": {
+      "http": 403,
+      "error": "La verificación del formulario venció o no es válida. Volvé a abrirlo."
+    },
+    "permisos": {
+      "http": 403,
+      "error": "Solo la cuenta creadora puede realizar esta acción."
+    },
+    "datosIntactos": true,
+    "comparacion": {
+      "metodo": "sha256 de la instantanea canonica (sin datos en claro)",
+      "antes": "f7012170789163e29a6a8c5b1b7d8e0b42af7ca01a267325e9c256c3ebed89cf",
+      "despues": "f7012170789163e29a6a8c5b1b7d8e0b42af7ca01a267325e9c256c3ebed89cf"
+    }
+  },
+  "entornoEjemplo": "PORT=3000\r\nNODE_ENV=development\r\nMONGODB_URI=mongodb+srv://USUARIO:CLAVE@HOST/reservas_salas_u16?retryWrites=true&w=majority\r\nSESSION_SECRET=CAMBIAR_POR_UN_SECRETO_ALEATORIO_DE_32_CARACTERES_O_MAS\r\nCLIMA_MODO=local"
+}
